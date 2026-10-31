@@ -275,11 +275,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1793414660,
-        "narHash": "sha256-x2sjGYuay+h7qjP8NWkuUq+plAovEUKkDW4lmURK6dg=",
+        "lastModified": 1793487011,
+        "narHash": "sha256-qKdx5z8zKhDeBLeMbTcDeyfKnOlCBcB2v+Xx6g4HUbM=",
         "ref": "refs/heads/main",
-        "rev": "2ae523789b55d3ae1d1d84c2a1e9d19bea4636ee",
-        "revCount": 5,
+        "rev": "b9482cee6cb86f3c40b6046d254157dfe9d11bd3",
+        "revCount": 7,
         "type": "git",
         "url": "file:///Users/aquila.Freitas/Projects/Work/cko-apm/nix-config"
       },
