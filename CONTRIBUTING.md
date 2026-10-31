@@ -11,10 +11,7 @@ This document explains the repository structure, contribution rules and conventi
 - `pkgs/` — packages missing from nixpkgs, exposed through `overlays.default`.
 - `files/` — data files read by the modules (zellij, zsh, gnupg, ssh, mitos).
 - `bin/` — POSIX `sh` helper scripts.
-- `harper/` — Harper grammar checker source submodule in `harper/src`.
-- `helix/` — Steel scripts, snippets and plugins for Helix (not managed by Nix).
 - `latex/` — LaTeX files (e.g., CV).
-- `tmux/`, `vscode/`, `opencode/` — configs not yet migrated to Nix.
 
 ### Public repository and private files
 - This repository is public. Do not commit secrets or sensitive data. Anything work-related (emails, account names, certificates, internal hosts) lives in the work flake and is only referenced through its options.
@@ -38,15 +35,6 @@ This document explains the repository structure, contribution rules and conventi
 - All repository scripts must be POSIX-compliant `sh` with shebang `#!/bin/sh` and valid `dash` syntax
 - Do not add comments to shell scripts unless explicitly requested by the repository owner
 
-### Submodules
-The repository uses one Git submodule, `harper/src` (Harper upstream source).
-
-```sh
-git clone --recurse-submodules <repo-url>
-git submodule update --init --recursive
-git submodule update --recursive --remote   # move to the latest upstream commits
-```
-
 ### Scripts and their roles
 - `bin/auto-retry.sh` — re-runs a command until it exits successfully.
 - `bin/github_backup.sh` — backs up GitHub repositories.
@@ -54,7 +42,6 @@ git submodule update --recursive --remote   # move to the latest upstream commit
 
 ### Editor and related rules
 - Editor of choice is Mitos (`ms`). Its config, languages and theme live in `files/mitos/` and are linked by `home/editor.nix`.
-- Steel scripts under `helix/` target the Helix runtime and are kept as they are.
 
 ### Multiplexer
 - The multiplexer of choice is Zellij, configured in `home/terminal.nix` and `files/zellij/extra.kdl`.

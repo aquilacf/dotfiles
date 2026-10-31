@@ -1,4 +1,0 @@
-[submodule "harper/src"]
-	path = harper/src
-	url = https://github.com/Automattic/harper.git
-	branch = master

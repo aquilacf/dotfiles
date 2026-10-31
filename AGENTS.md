@@ -36,7 +36,6 @@ For repository structure and contribution rules, see `CONTRIBUTING.md`.
 
 - Work strictly within this repository. Do not read, edit, or run commands outside of it
   - Exception (read-only): the work flake this repository imports (`inputs.work-nix`) may be read to check its options
-  - Exception (read-only): the Steel/Helix runtime may be inspected to verify plugin APIs, since `helix/` depends on it. Covers `$STEEL_HOME` (`~/.local/share/steel`), the `steel` source checkout under `~/.cargo`, and running `steel` to confirm identifiers exist. No writes outside the repository
   - Exception: `nix build` and `nix eval` of this flake are allowed; `darwin-rebuild switch` only when the owner asks
 - The repository is public. Do not add secrets or sensitive data; work-related values (emails, accounts, certificates, hosts) belong in the work flake
 - Respect `.gitignore`. For any exceptions and private-file policy, follow `CONTRIBUTING.md`.
@@ -86,11 +85,10 @@ For repository structure and contribution rules, see `CONTRIBUTING.md`.
 - **Tool-specific documentation and file locations:**
   - **nix-darwin / Home Manager:** check option names with `nix eval` against the locked inputs, or in their option manuals, before using them
   - **Mitos:** user config is `files/mitos/`; the editor's own defaults and docs are in the `mitos` flake input (`nix flake metadata` shows its store path)
-  - **Harper:** Read documentation in `harper/src/packages/web/src/routes/docs/` first
 
 ## Cross-Reference
 
-- Repository structure, submodules, scripts, and contribution rules: see `CONTRIBUTING.md`.
+- Repository structure, scripts, and contribution rules: see `CONTRIBUTING.md`.
 
 ## Owner
 

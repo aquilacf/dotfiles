@@ -41,7 +41,6 @@ latex/*.gz
 
 ## AI
 .claude/
-opencode/
 .pi/
 
 ## Git

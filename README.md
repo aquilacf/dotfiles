@@ -5,7 +5,7 @@ Personal macOS configuration as a Nix flake (nix-darwin + Home Manager), for App
 ### What it manages
 
 - Terminal stack: Alacritty, zellij and Zsh (completion, autosuggestions, syntax highlighting)
-- Mitos editor (config, languages, theme); the Steel scripts for Helix stay in `helix/`
+- Mitos editor (config, languages, theme)
 - Git (commits signed with the YubiKey), GnuPG and SSH through the GPG agent
 - Apps: Brave with privacy settings, WhatsApp, Open Design, and Homebrew casks declared in Nix
 - Yggdrasil mesh network, started at boot
@@ -35,7 +35,7 @@ Afterwards the shell has `nix-switch` (apply), `nix-update` (update inputs and a
 - `home/` — Home Manager modules: shell, git, gpg, ssh, terminal, editor, litellm, tools, `dev/`
 - `pkgs/` — packages missing from nixpkgs
 - `files/` — data files the modules read (zellij, zsh, gnupg, ssh, mitos)
-- `bin/` — helper scripts; `harper/`, `helix/`, `latex/`, `tmux/`, `vscode/`, `opencode/` — configs not yet in Nix
+- `bin/` — helper scripts; `latex/` — CV sources
 
 ### Notes
 
