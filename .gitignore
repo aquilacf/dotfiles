@@ -46,3 +46,7 @@ opencode/
 
 ## Git
 git/ignore
+
+## Nix
+result
+result-*
