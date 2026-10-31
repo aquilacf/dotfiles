@@ -3,7 +3,13 @@
 {
   system.defaults = {
     finder.AppleShowAllExtensions = false;
-    NSGlobalDomain.AppleInterfaceStyle = "Dark";
+    NSGlobalDomain = {
+      AppleInterfaceStyle = "Dark";
+      KeyRepeat = 2;
+      InitialKeyRepeat = 15;
+      ApplePressAndHoldEnabled = false; # key repeat instead of the accent popup
+    };
+    CustomUserPreferences."com.apple.TimeMachine".DoNotOfferNewDisksForBackup = true;
 
     WindowManager = {
       EnableStandardClickToShowDesktop = false; # "Only in Stage Manager"
@@ -12,6 +18,7 @@
 
     dock = {
       autohide = true;
+      autohide-time-modifier = 0.5;
       show-recents = false;
       mru-spaces = false; # keep Spaces in a fixed order instead of most-recently-used
       tilesize = 48;

@@ -1,3 +1,0 @@
-inherits = "dark_plus"
-
-"ui.background" = { fg = "light_gray" }
