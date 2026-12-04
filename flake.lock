@@ -3,16 +3,16 @@
     "brew-src": {
       "flake": false,
       "locked": {
-        "lastModified": 1789661079,
-        "narHash": "sha256-geVTQ51PGZ1mLULM5k7wO7qt/6xenOR/YG8X7Q3eCaI=",
+        "lastModified": 1793000687,
+        "narHash": "sha256-8mCor0DDjNhi+0e+FllfqiMABujBl+/RxYW+wgMpcto=",
         "owner": "Homebrew",
         "repo": "brew",
-        "rev": "edb70f031e4170c780799633a1226ff73e1077f4",
+        "rev": "c6069d2a943b71b0a90d91fc1ac93cb9c1634dcc",
         "type": "github"
       },
       "original": {
         "owner": "Homebrew",
-        "ref": "7.0.4",
+        "ref": "7.0.11",
         "repo": "brew",
         "type": "github"
       }
@@ -33,27 +33,6 @@
       },
       "original": {
         "owner": "nix-community",
-        "repo": "home-manager",
-        "type": "github"
-      }
-    },
-    "home-manager-2605": {
-      "inputs": {
-        "nixpkgs": [
-          "nixpkgs-2605"
-        ]
-      },
-      "locked": {
-        "lastModified": 1792818383,
-        "narHash": "sha256-199i7ubVSXTMl+0AAlL7cVCXSjcI+jWByMcimYjeMX0=",
-        "owner": "nix-community",
-        "repo": "home-manager",
-        "rev": "24f2190587513b9c2f73db112a17844ae912d965",
-        "type": "github"
-      },
-      "original": {
-        "owner": "nix-community",
-        "ref": "release-26.05",
         "repo": "home-manager",
         "type": "github"
       }
@@ -106,6 +85,22 @@
         "type": "github"
       }
     },
+    "homebrew-voxtype": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1787681373,
+        "narHash": "sha256-C0mwQJPEszV5lswRiD8bPYns7tsc9Sfi+J9pYBSur/A=",
+        "owner": "peteonrails",
+        "repo": "homebrew-voxtype",
+        "rev": "bbe5cf4a97f5f6e154931060b9350a272ef32d13",
+        "type": "github"
+      },
+      "original": {
+        "owner": "peteonrails",
+        "repo": "homebrew-voxtype",
+        "type": "github"
+      }
+    },
     "mitos": {
       "inputs": {
         "nixpkgs": [
@@ -113,31 +108,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1793393475,
-        "narHash": "sha256-Z4zuxeR3IcszC18kcDaAqQIUorcyN9WlfPjyvYsh2mI=",
+        "lastModified": 1795182821,
+        "narHash": "sha256-7cjnyHmO/lGicIse1B8t5ensrv0ZbWQ4uoHN9XKwVSE=",
         "owner": "mitos-editor",
         "repo": "mitos",
-        "rev": "c4ba9991aceffca09f989db62f68b13684119204",
-        "type": "github"
-      },
-      "original": {
-        "owner": "mitos-editor",
-        "repo": "mitos",
-        "type": "github"
-      }
-    },
-    "mitos-2605": {
-      "inputs": {
-        "nixpkgs": [
-          "nixpkgs-2605"
-        ]
-      },
-      "locked": {
-        "lastModified": 1793393475,
-        "narHash": "sha256-Z4zuxeR3IcszC18kcDaAqQIUorcyN9WlfPjyvYsh2mI=",
-        "owner": "mitos-editor",
-        "repo": "mitos",
-        "rev": "c4ba9991aceffca09f989db62f68b13684119204",
+        "rev": "98184118176771246ef7c7f3cef6001f46f4c83b",
         "type": "github"
       },
       "original": {
@@ -166,37 +141,16 @@
         "type": "github"
       }
     },
-    "nix-darwin-2605": {
-      "inputs": {
-        "nixpkgs": [
-          "nixpkgs-2605"
-        ]
-      },
-      "locked": {
-        "lastModified": 1792800221,
-        "narHash": "sha256-53jIZEWNh96irEXhsMZFoNhLJgGSU3nYl1i4wFQHAsU=",
-        "owner": "LnL7",
-        "repo": "nix-darwin",
-        "rev": "d31953cf55f9027a56e9be938daf5db8c5655663",
-        "type": "github"
-      },
-      "original": {
-        "owner": "LnL7",
-        "ref": "nix-darwin-26.05",
-        "repo": "nix-darwin",
-        "type": "github"
-      }
-    },
     "nix-homebrew": {
       "inputs": {
         "brew-src": "brew-src"
       },
       "locked": {
-        "lastModified": 1789928041,
-        "narHash": "sha256-iV37ieTcE4ZLOYEe0VznW6dWMBe4lEL8AbK1vblyZGM=",
+        "lastModified": 1793543863,
+        "narHash": "sha256-oDYLVD8KGT/M57c8HziYSSj0le4wCyA+jZ7+/qUS91M=",
         "owner": "zhaofengli",
         "repo": "nix-homebrew",
-        "rev": "c11cccfdd36dd69b5323d70d354b2853379c2426",
+        "rev": "52bc87da3f30c2261a6d1cfef3c892097b53daeb",
         "type": "github"
       },
       "original": {
@@ -207,85 +161,42 @@
     },
     "nixpkgs": {
       "locked": {
-        "lastModified": 1793110635,
-        "narHash": "sha256-dhoW6VgFWlaodSY5jrBn+CF2FLmaUvDVgM7+C7T2+NM=",
-        "rev": "31ecbaca1bdefa45dffc409f0250bd8039ea0010",
-        "revCount": 1103272,
+        "lastModified": 1796087880,
+        "narHash": "sha256-P2MPChVGraSc3Lt8RCUpTwu07reSinLxqmVV/rzq2io=",
+        "rev": "c555305170f8bdcc9d420912c04cdf3d6d61d08c",
+        "revCount": 1133805,
         "type": "tarball",
-        "url": "https://api.flakehub.com/f/pinned/NixOS/nixpkgs/0.1.1103272%2Brev-31ecbaca1bdefa45dffc409f0250bd8039ea0010/01a18103-7319-7391-86bf-2370afcec5d6/source.tar.gz"
+        "url": "https://api.flakehub.com/f/pinned/NixOS/nixpkgs/0.1.1133805%2Brev-c555305170f8bdcc9d420912c04cdf3d6d61d08c/01a23573-2b50-7ea0-a82e-dfd6fbc28342/source.tar.gz"
       },
       "original": {
         "type": "tarball",
         "url": "https://flakehub.com/f/NixOS/nixpkgs/0.1"
       }
     },
-    "nixpkgs-2605": {
+    "priv-work-macos": {
+      "flake": false,
       "locked": {
-        "lastModified": 1793294725,
-        "narHash": "sha256-loLMnbbS4KhmG2ln9EY6f0YMNCA273Yx02oWYQ9IMeE=",
-        "rev": "6f06d204d8f2d8761d9da78778745974a3216381",
-        "revCount": 1017455,
-        "type": "tarball",
-        "url": "https://api.flakehub.com/f/pinned/NixOS/nixpkgs/0.2605.1017455%2Brev-6f06d204d8f2d8761d9da78778745974a3216381/01a18de2-6c7d-72b1-98f5-c8cac00ed017/source.tar.gz"
+        "narHash": "sha256-JlvJUBk+SR27LO6PlxYGQEDmeSjJNXBm1OtGzC97SBE=",
+        "path": "/Users/aquila.Freitas/Projects/Personal/dotfiles/hosts/priv.work-macos",
+        "type": "path"
       },
       "original": {
-        "type": "tarball",
-        "url": "https://flakehub.com/f/NixOS/nixpkgs/0.2605"
+        "path": "/Users/aquila.Freitas/Projects/Personal/dotfiles/hosts/priv.work-macos",
+        "type": "path"
       }
     },
     "root": {
       "inputs": {
         "home-manager": "home-manager",
-        "home-manager-2605": "home-manager-2605",
         "homebrew-bundle": "homebrew-bundle",
         "homebrew-cask": "homebrew-cask",
         "homebrew-core": "homebrew-core",
+        "homebrew-voxtype": "homebrew-voxtype",
         "mitos": "mitos",
-        "mitos-2605": "mitos-2605",
         "nix-darwin": "nix-darwin",
-        "nix-darwin-2605": "nix-darwin-2605",
         "nix-homebrew": "nix-homebrew",
         "nixpkgs": "nixpkgs",
-        "nixpkgs-2605": "nixpkgs-2605",
-        "work-nix": "work-nix"
-      }
-    },
-    "work-nix": {
-      "inputs": {
-        "home-manager": [
-          "home-manager"
-        ],
-        "homebrew-bundle": [
-          "homebrew-bundle"
-        ],
-        "homebrew-cask": [
-          "homebrew-cask"
-        ],
-        "homebrew-core": [
-          "homebrew-core"
-        ],
-        "nix-darwin": [
-          "nix-darwin"
-        ],
-        "nix-homebrew": [
-          "nix-homebrew"
-        ],
-        "nixpkgs": [
-          "nixpkgs"
-        ]
-      },
-      "locked": {
-        "lastModified": 1793487011,
-        "narHash": "sha256-qKdx5z8zKhDeBLeMbTcDeyfKnOlCBcB2v+Xx6g4HUbM=",
-        "ref": "refs/heads/main",
-        "rev": "b9482cee6cb86f3c40b6046d254157dfe9d11bd3",
-        "revCount": 7,
-        "type": "git",
-        "url": "file:///Users/aquila.Freitas/Projects/Work/cko-apm/nix-config"
-      },
-      "original": {
-        "type": "git",
-        "url": "file:///Users/aquila.Freitas/Projects/Work/cko-apm/nix-config"
+        "priv-work-macos": "priv-work-macos"
       }
     }
   },

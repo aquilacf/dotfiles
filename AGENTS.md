@@ -35,9 +35,8 @@ For repository structure and contribution rules, see `CONTRIBUTING.md`.
 ## Operating Boundaries and Safety
 
 - Work strictly within this repository. Do not read, edit, or run commands outside of it
-  - Exception (read-only): the work flake this repository imports (`inputs.work-nix`) may be read to check its options
   - Exception: `nix build` and `nix eval` of this flake are allowed; `darwin-rebuild switch` only when the owner asks
-- The repository is public. Do not add secrets or sensitive data; work-related values (emails, accounts, certificates, hosts) belong in the work flake
+- The repository is public. Do not add secrets or sensitive data; work-related values (emails, accounts, certificates, hosts) belong in `hosts/priv.work-macos`
 - Respect `.gitignore`. For any exceptions and private-file policy, follow `CONTRIBUTING.md`.
 - Some directories include a local `.gitignore`; their rules apply to that directory and its subdirectories
 
@@ -80,11 +79,11 @@ For repository structure and contribution rules, see `CONTRIBUTING.md`.
   - **Read documentation first:** Review relevant docs before editing any configuration files
   - **Search existing configs:** Use `grep`/`rg` to find existing definitions and avoid duplicates
   - **Minimal changes:** Only add what's specifically requested, don't over-engineer
-  - **Build before switching:** `nix build .#darwinConfigurations.default.system` must succeed; new files must be `git add`ed first
+  - **Build before switching:** `nix build .#darwinConfigurations.<host>.system` (`work-macos`, `personal-macos`) must succeed; new files must be `git add`ed first
 
 - **Tool-specific documentation and file locations:**
   - **nix-darwin / Home Manager:** check option names with `nix eval` against the locked inputs, or in their option manuals, before using them
-  - **Mitos:** user config is `files/mitos/`; the editor's own defaults and docs are in the `mitos` flake input (`nix flake metadata` shows its store path)
+  - **Mitos:** user config is `modules/mitos/`; the editor's own defaults and docs are in the `mitos` flake input (`nix flake metadata` shows its store path)
 
 ## Cross-Reference
 

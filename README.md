@@ -1,6 +1,6 @@
 ### dotfiles
 
-Personal macOS configuration as a Nix flake (nix-darwin + Home Manager), for Apple Silicon and Intel Macs. This repository is public and avoids secrets.
+Personal macOS configuration as a Nix flake (nix-darwin + Home Manager), for Apple Silicon Macs. This repository is public and avoids secrets.
 
 ### What it manages
 
@@ -9,39 +9,36 @@ Personal macOS configuration as a Nix flake (nix-darwin + Home Manager), for App
 - Git (commits signed with the YubiKey), GnuPG and SSH through the GPG agent
 - Apps: Brave with privacy settings, WhatsApp, Open Design, and Homebrew casks declared in Nix
 - Yggdrasil mesh network, started at boot
-- Developer toolchains as options (`dev.*`): .NET, Rust, TypeScript, OpenTofu, SQL, their language servers, and Docker through Colima
+- Developer toolchains: .NET, Rust, TypeScript, OpenTofu, SQL, their language servers, and Docker through Colima
 - macOS defaults: Dock, keyboard, fixed Spaces order, automatic time zone
-- Work tooling, imported à la carte from a separate work flake by `hosts/default` only
+- A work host, kept out of the repository (`hosts/priv.work-macos`, git-ignored)
 
 ### Quick start
 
-Prerequisites: macOS (Intel or Apple Silicon) and Nix from the [Determinate installer](https://install.determinate.systems).
+Prerequisites: an Apple Silicon Mac and Nix from the [Determinate installer](https://install.determinate.systems).
 
 First switch (installs `darwin-rebuild`):
 
 ```sh
-nix run nix-darwin/master#darwin-rebuild -- switch --flake ~/Projects/Personal/dotfiles#default
+nix run nix-darwin/master#darwin-rebuild -- switch --flake ~/Projects/Personal/dotfiles#personal-macos
 ```
-
-Use `#intel` on an Intel Mac, after setting `user` in `hosts/intel/default.nix`.
 
 Afterwards the shell has `nix-switch` (apply), `nix-update` (update inputs and apply) and `dotfiles` (cd here).
 
 ### Layout
 
-- `flake.nix` — inputs and the two hosts (`default`: Apple Silicon on nixpkgs unstable; `intel`: the 26.05 release)
-- `hosts/` — per-machine choices: user, enabled options, work imports
-- `modules/` — nix-darwin (system) modules: base, macOS defaults, time zone, apps, yggdrasil
-- `home/` — Home Manager modules: shell, git, gpg, ssh, terminal, editor, litellm, tools, `dev/`
-- `pkgs/` — packages missing from nixpkgs
-- `files/` — data files the modules read (zellij, zsh, gnupg, ssh, mitos)
+- `flake.nix` — inputs, the hosts (`personal-macos`, `work-macos`) and the packages overlay
+- `packages/` — packages missing from nixpkgs
+- `modules/<name>/` — one program each: its nix-darwin and Home Manager settings next to its config files
+- `assets/` — standalone files (keys, images, sounds)
+- `hosts/<name>/` — `default.nix` (user, imports), `configuration.nix` (modules and host settings), `hardware.nix` (platform, machine-sized values); `*-nixos` are placeholders
 - `bin/` — helper scripts; `latex/` — CV sources
 
 ### Notes
 
 - The time zone follows the location: Location Services must be on.
 - Brave must be closed during a switch for its settings to be applied.
-- `hosts/default` needs access to the work flake; `hosts/intel` builds without it.
+- `hosts/priv.work-macos` is git-ignored, so the flake reads it as the `priv-work-macos` path input. Its `nix-switch` re-locks it; a bare `nix build` needs `nix flake update priv-work-macos` after it changes.
 - SSH reaches GitHub through the `git.aquilafreitas.com` alias, which uses the YubiKey.
 
 ### Contributing
