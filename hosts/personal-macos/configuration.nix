@@ -4,7 +4,6 @@
     "base"
     "macos-defaults"
     "timezone"
-    "zsh"
     "git"
     "gpg"
     "ssh"

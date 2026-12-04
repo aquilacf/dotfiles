@@ -176,7 +176,7 @@
     "priv-work-macos": {
       "flake": false,
       "locked": {
-        "narHash": "sha256-JlvJUBk+SR27LO6PlxYGQEDmeSjJNXBm1OtGzC97SBE=",
+        "narHash": "sha256-5RfIofvXBFAUCiL465zYG3T+Jg0MA9J/Poro+NKB3rY=",
         "path": "/Users/aquila.Freitas/Projects/Personal/dotfiles/hosts/priv.work-macos",
         "type": "path"
       },

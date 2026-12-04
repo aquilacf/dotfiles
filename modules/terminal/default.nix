@@ -1,7 +1,9 @@
 # Terminal: Alacritty (system-wide, so it shows up in /Applications/Nix Apps) launching into a
-# zellij session
+# zellij session, and Zsh (zsh.nix)
 { config, pkgs, ... }:
 {
+  imports = [ ./zsh.nix ];
+
   environment.systemPackages = [ pkgs.alacritty ];
 
   home-manager.users.${config.system.primaryUser} = {

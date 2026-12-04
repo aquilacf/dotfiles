@@ -17,7 +17,7 @@ in
 
   programs.zsh = {
     enable = true;
-    enableCompletion = false; # Home Manager runs a cached compinit instead (modules/zsh)
+    enableCompletion = false; # Home Manager runs a cached compinit instead (modules/terminal/zsh.nix)
   };
   environment.enableAllTerminfo = true;
 

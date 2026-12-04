@@ -29,7 +29,7 @@ This document explains the repository structure, contribution rules and conventi
 - Verify with `nix build .#darwinConfigurations.<host>.system` before switching.
 
 ### Shell and scripting standards
-- Interactive shell of choice: Zsh (configured in `modules/zsh`)
+- Interactive shell of choice: Zsh (configured in `modules/terminal/zsh.nix`)
 - All repository scripts must be POSIX-compliant `sh` with shebang `#!/bin/sh` and valid `dash` syntax
 - Do not add comments to shell scripts unless explicitly requested by the repository owner
 
