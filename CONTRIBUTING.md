@@ -3,7 +3,7 @@
 This document explains the repository structure, contribution rules and conventions. For agent-specific operating rules, see `AGENTS.md`. For an overview and getting started, see `README.md`.
 
 ### Repository structure (high level)
-- `flake.nix`, `flake.lock` — inputs, `darwinConfigurations.{personal-macos,work-macos}` and `overlays.default`.
+- `flake.nix`, `flake.lock` — inputs, `darwinConfigurations.personal-macos`, `lib.mkHost` and `overlays.default`.
 - `packages/` — packages missing from nixpkgs, exposed through `overlays.default`.
 - `modules/<name>/` — one program per folder: `default.nix` (nix-darwin, with the Home Manager part under `home-manager.users.${config.system.primaryUser}`) next to its config files.
 - `assets/` — standalone files: keys, images, sounds.
@@ -12,8 +12,7 @@ This document explains the repository structure, contribution rules and conventi
 - `latex/` — LaTeX files (e.g., CV).
 
 ### Public repository and private files
-- This repository is public. Do not commit secrets or sensitive data. Anything work-related (emails, account names, certificates, internal hosts) lives in the git-ignored `hosts/priv.work-macos`.
-- `hosts/priv.work-macos` is the `priv-work-macos` flake input (an absolute `path:`), the only way a flake reads ignored files. It reaches shared modules through `self`. Its `nix-switch` re-locks it; before a bare `nix build`, run `nix flake update priv-work-macos` if it changed.
+- This repository is public. Do not commit secrets or sensitive data; anything work-related (emails, account names, certificates, internal hosts) stays in git-ignored `priv.` files.
 - Private files must be prefixed with `priv.`. They are ignored by Git via the root `.gitignore`.
 - Exception policy for ignored files: only files prefixed `priv.` may be intentionally created/read/edited while ignored.
 - Flakes only see tracked files: `git add` new files before building.
@@ -51,7 +50,7 @@ This document explains the repository structure, contribution rules and conventi
 
 ### Contribution workflow
 - Keep changes minimal, focused, and human-ergonomic. Avoid over-engineering
-- Build before switching; switch with `nix-switch`
+- Build before switching
 - Review `git diff --cached` for anything work-related before committing
 - For significant changes, document rationale in commit messages
 - For agents: follow the planning, safety, and logging rules in `AGENTS.md`

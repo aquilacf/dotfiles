@@ -1,5 +1,5 @@
 # Zsh: completion, autosuggestions, syntax highlighting, history and the dotfiles aliases
-{ config, host, ... }:
+{ config, ... }:
 {
   home-manager.users.${config.system.primaryUser} =
     { config, ... }:
@@ -55,8 +55,6 @@
           git-commit-undo = "git reset --soft HEAD~1";
 
           dotfiles = "cd ${dotfiles}";
-          nix-switch = "sudo darwin-rebuild switch --flake ${dotfiles}#${host}";
-          nix-update = "nix flake update --flake ${dotfiles} && nix-switch";
         };
 
         initContent = builtins.readFile ./keybindings.zsh;

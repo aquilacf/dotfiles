@@ -11,7 +11,6 @@ Personal macOS configuration as a Nix flake (nix-darwin + Home Manager), for App
 - Yggdrasil mesh network, started at boot
 - Developer toolchains: .NET, Rust, TypeScript, OpenTofu, SQL, their language servers, and Docker through Colima
 - macOS defaults: Dock, keyboard, fixed Spaces order, automatic time zone
-- A work host, kept out of the repository (`hosts/priv.work-macos`, git-ignored)
 
 ### Quick start
 
@@ -23,11 +22,11 @@ First switch (installs `darwin-rebuild`):
 nix run nix-darwin/master#darwin-rebuild -- switch --flake ~/Projects/Personal/dotfiles#personal-macos
 ```
 
-Afterwards the shell has `nix-switch` (apply), `nix-update` (update inputs and apply) and `dotfiles` (cd here).
+Afterwards: `sudo darwin-rebuild switch --flake ~/Projects/Personal/dotfiles#personal-macos` applies changes, `nix flake update --flake ~/Projects/Personal/dotfiles` updates inputs, and `dotfiles` cds here.
 
 ### Layout
 
-- `flake.nix` — inputs, the hosts (`personal-macos`, `work-macos`) and the packages overlay
+- `flake.nix` — inputs, the `personal-macos` host, `lib.mkHost` for hosts defined in other flakes, and the packages overlay
 - `packages/` — packages missing from nixpkgs
 - `modules/<name>/` — one program each: its nix-darwin and Home Manager settings next to its config files
 - `assets/` — standalone files (keys, images, sounds)
@@ -38,7 +37,6 @@ Afterwards the shell has `nix-switch` (apply), `nix-update` (update inputs and a
 
 - The time zone follows the location: Location Services must be on.
 - Brave must be closed during a switch for its settings to be applied.
-- `hosts/priv.work-macos` is git-ignored, so the flake reads it as the `priv-work-macos` path input. Its `nix-switch` re-locks it; a bare `nix build` needs `nix flake update priv-work-macos` after it changes.
 - SSH reaches GitHub through the `git.aquilafreitas.com` alias, which uses the YubiKey.
 
 ### Contributing

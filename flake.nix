@@ -36,18 +36,11 @@
       url = "github:peteonrails/homebrew-voxtype";
       flake = false;
     };
-
-    # The work host, git-ignored, so it can only be read as a path input
-    priv-work-macos = {
-      url = "path:/Users/aquila.Freitas/Projects/Personal/dotfiles/hosts/priv.work-macos";
-      flake = false;
-    };
   };
 
   outputs =
     { self, nix-darwin, ... }@inputs:
     let
-      # sudo darwin-rebuild switch --flake ~/Projects/Personal/dotfiles#<host>
       mkHost =
         host: path:
         nix-darwin.lib.darwinSystem {
@@ -59,10 +52,11 @@
         };
     in
     {
-      darwinConfigurations = {
-        personal-macos = mkHost "personal-macos" ./hosts/personal-macos;
-        work-macos = mkHost "work-macos" "${inputs.priv-work-macos}";
-      };
+      # sudo darwin-rebuild switch --flake ~/Projects/Personal/dotfiles#<host>
+      darwinConfigurations.personal-macos = mkHost "personal-macos" ./hosts/personal-macos;
+
+      # For hosts defined in other flakes
+      lib = { inherit mkHost; };
 
       # Packages missing from nixpkgs
       overlays.default = final: prev: {

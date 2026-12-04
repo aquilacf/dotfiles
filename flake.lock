@@ -173,18 +173,6 @@
         "url": "https://flakehub.com/f/NixOS/nixpkgs/0.1"
       }
     },
-    "priv-work-macos": {
-      "flake": false,
-      "locked": {
-        "narHash": "sha256-5RfIofvXBFAUCiL465zYG3T+Jg0MA9J/Poro+NKB3rY=",
-        "path": "/Users/aquila.Freitas/Projects/Personal/dotfiles/hosts/priv.work-macos",
-        "type": "path"
-      },
-      "original": {
-        "path": "/Users/aquila.Freitas/Projects/Personal/dotfiles/hosts/priv.work-macos",
-        "type": "path"
-      }
-    },
     "root": {
       "inputs": {
         "home-manager": "home-manager",
@@ -195,8 +183,7 @@
         "mitos": "mitos",
         "nix-darwin": "nix-darwin",
         "nix-homebrew": "nix-homebrew",
-        "nixpkgs": "nixpkgs",
-        "priv-work-macos": "priv-work-macos"
+        "nixpkgs": "nixpkgs"
       }
     }
   },
