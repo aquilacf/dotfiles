@@ -6,7 +6,7 @@ formatter = { command = "taplo", args = ["fmt", "-"] }
 [[language]]
 auto-format = true
 name = "markdown"
-language-servers = ["markdown-oxide", "rumdl", "mpls"]
+language-servers = ["markdown-oxide", "rumdl", "mpls", "harper-ls"]
 comment-tokens = ["-", "+", "*", "- [ ]", ">"]
 
 [[language]]
@@ -20,6 +20,7 @@ language-servers = [
   "vscode-html-language-server",
   "superhtml",
   "tailwindcss-ls",
+  "harper-ls"
 ]
 
 [[language]]
@@ -42,6 +43,10 @@ file-types = [
 [[language]]
 name = "tfvars"
 language-servers = ["tofu-ls"]
+
+[[language]]
+name = "latex"
+language-servers = ["texlab", "harper-ls"]
 
 [language-server.bash-language-server]
 config = { bashIde = { enableSourceErrorDiagnostics = true, shfmt = { simplifyCode = true } } }
