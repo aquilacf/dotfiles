@@ -57,7 +57,27 @@
           dotfiles = "cd ${dotfiles}";
         };
 
-        initContent = builtins.readFile ./keybindings.zsh;
+        initContent = ''
+          bindkey "^[[1;5C" forward-word
+          bindkey "^[[1;5D" backward-word
+
+          autoload -U select-word-style
+          select-word-style normal
+
+          subword-forward() {
+            local WORDCHARS=""
+            zle forward-word
+          }
+          subword-backward() {
+            local WORDCHARS=""
+            zle backward-word
+          }
+          zle -N subword-forward
+          zle -N subword-backward
+
+          bindkey "^[[1;3D" subword-backward
+          bindkey "^[[1;3C" subword-forward
+        '';
       };
     };
 }

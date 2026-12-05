@@ -1,8 +1,11 @@
 # Terminal: Alacritty (system-wide, so it shows up in /Applications/Nix Apps) launching into a
-# zellij session, and Zsh (zsh.nix)
+# zellij session (zellij.nix), and Zsh (zsh.nix)
 { config, pkgs, ... }:
 {
-  imports = [ ./zsh.nix ];
+  imports = [
+    ./zellij.nix
+    ./zsh.nix
+  ];
 
   environment.systemPackages = [ pkgs.alacritty ];
 
@@ -11,7 +14,6 @@
     home.packages = [
       pkgs.bash-language-server
       pkgs.shellcheck
-      pkgs.kdlfmt # zellij.kdl
     ];
 
     programs.alacritty = {
@@ -89,24 +91,6 @@
           }
         ];
       };
-    };
-
-    programs.zellij = {
-      enable = true;
-      settings = {
-        default_layout = "compact";
-        show_startup_tips = false;
-        support_kitty_keyboard_protocol = true;
-        mouse_mode = true;
-        session_serialization = false;
-      };
-      # keybinds/plugins are verbose as Nix attrs, so they stay as raw KDL
-      extraConfig = builtins.readFile ./zellij.kdl;
-      layouts.minimal = ''
-        layout {
-            pane
-        }
-      '';
     };
   };
 }
