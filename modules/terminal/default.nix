@@ -8,6 +8,11 @@
 
   home-manager.users.${config.system.primaryUser} = {
     home.file.".terminfo".source = "${pkgs.alacritty.terminfo}/share/terminfo";
+    home.packages = [
+      pkgs.bash-language-server
+      pkgs.shellcheck
+      pkgs.kdlfmt # zellij.kdl
+    ];
 
     programs.alacritty = {
       enable = true;

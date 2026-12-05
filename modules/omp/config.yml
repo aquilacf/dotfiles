@@ -1,0 +1,23 @@
+symbolPreset: nerd
+composer:
+  shape: claude
+theme:
+  dark: titanium
+  light: light
+setupVersion: 3
+defaultThinkingLevel: auto
+speech:
+  enabled: false
+speechgen:
+  enabled: false
+stt:
+  enabled: false
+secrets:
+  enabled: true
+task:
+  isolation:
+    enabled: true
+advisor:
+  enabled: true
+generate_image:
+  enabled: false

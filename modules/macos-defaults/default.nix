@@ -1,4 +1,4 @@
-# macOS preferences
+# macOS preferences, and Mac Mouse Fix for the mouse
 { ... }:
 {
   system.startup.chime = false;
@@ -43,4 +43,6 @@
       persistent-others = [ ];
     };
   };
+
+  homebrew.casks = [ "mac-mouse-fix@2" ];
 }

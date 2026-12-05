@@ -13,7 +13,11 @@ let
 in
 {
   home-manager.users.${config.system.primaryUser} = {
-    home.packages = [ pkgs.gh ];
+    home.packages = [
+      pkgs.gh
+      pkgs.commit-lsp
+      pkgs.forgelink-cli
+    ];
 
     programs.git = {
       enable = true;

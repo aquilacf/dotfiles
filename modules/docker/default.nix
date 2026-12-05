@@ -1,4 +1,5 @@
-# Docker through Colima, started at login, with /var/run/docker.sock pointing at its socket.
+# Docker through Colima, started at login, with /var/run/docker.sock pointing at its socket,
+# and the Dockerfile and Compose language servers.
 # The VM size is set per machine in the host's hardware.nix.
 { config, lib, pkgs, ... }:
 let
@@ -44,6 +45,8 @@ in
         docker-client
         docker-compose
         docker-buildx
+        dockerfile-language-server
+        compose-language-service
       ];
 
       home.sessionVariables = {
