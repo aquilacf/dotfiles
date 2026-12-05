@@ -41,8 +41,11 @@ latex/*.gz
 
 ## AI
 .claude/
-opencode/
 .pi/
 
 ## Git
 git/ignore
+
+## Nix
+result
+result-*
