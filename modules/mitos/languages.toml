@@ -57,6 +57,24 @@ config = { telemetry = { enableTelemetry = false } }
 [language-server.jinja-lsp]
 command = "jinja-lsp"
 
+[language-server.harper-ls]
+config.harper-ls.diagnosticSeverity = "hint"
+config.harper-ls.dialect = "British"
+config.harper-ls.isolateEnglish = true
+config.harper-ls.linters.SpellCheck = true
+config.harper-ls.linters.SpelledNumbers = false
+config.harper-ls.linters.AnA = true
+config.harper-ls.linters.SentenceCapitalization = true
+config.harper-ls.linters.UnclosedQuotes = true
+config.harper-ls.linters.WrongQuotes = false
+config.harper-ls.linters.LongSentences = true
+config.harper-ls.linters.RepeatedWords = true
+config.harper-ls.linters.Spaces = true
+config.harper-ls.linters.Matcher = true
+config.harper-ls.linters.CorrectNumberSuffix = true
+config.harper-ls.codeActions.ForceStable = false
+config.harper-ls.markdown.IgnoreLinkTitle = false
+
 [language-server.mpls]
 command = "mpls"
 args = [
