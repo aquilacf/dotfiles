@@ -3,6 +3,6 @@
 {
   home-manager.users.${config.system.primaryUser}.home.packages = [
     pkgs.sql-formatter
-    pkgs.sql-language-server
+    pkgs.sqls
   ];
 }

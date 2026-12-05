@@ -63,7 +63,6 @@
         commit-lsp = final.callPackage ./packages/commit-lsp { };
         forgelink-cli = final.callPackage ./packages/forgelink-cli { };
         compose-language-service = final.callPackage ./packages/compose-language-service { };
-        sql-language-server = final.callPackage ./packages/sql-language-server { };
         natively = final.callPackage ./packages/natively { };
       };
     };
