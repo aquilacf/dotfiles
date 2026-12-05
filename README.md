@@ -1,42 +1,47 @@
 ### dotfiles
 
-Personal dotfiles for macOS, used across Intel and Apple Silicon machines. This repository is public and avoids secrets. It configures the terminal stack (Alacritty, tmux, Zsh) and the Helix editor.
+Personal macOS configuration as a Nix flake (nix-darwin + Home Manager), for Apple Silicon Macs. This repository is public and avoids secrets.
 
-### Highlights
+### What it manages
 
-- macOS-focused, works on Intel and ARM
-- Alacritty terminal with theme submodule
-- tmux configuration
-- Zsh as the interactive shell
-- Helix editor configured and buildable from source
-- Optional Homebrew bundle via `brew/Brewfile`
+- Terminal stack: Alacritty, zellij and Zsh (completion, autosuggestions, syntax highlighting)
+- Mitos editor (config, languages, theme)
+- Git (commits signed with the YubiKey), GnuPG and SSH through the GPG agent
+- Apps: Brave with privacy settings, WhatsApp, Open Design, and Homebrew casks declared in Nix
+- Yggdrasil mesh network, started at boot
+- Developer toolchains: .NET, Rust, TypeScript, OpenTofu, SQL, their language servers, and Docker through Colima
+- macOS defaults: Dock, keyboard, fixed Spaces order, automatic time zone
 
 ### Quick start
 
-Prerequisites:
+Prerequisites: an Apple Silicon Mac and Nix from the [Determinate installer](https://install.determinate.systems).
 
-- macOS (Intel or Apple Silicon)
-- Git, Homebrew (recommended)
-
-Install the dotfiles (creates XDG dirs, sets `~/.zshenv`, and symlinks configs):
+First switch (installs `darwin-rebuild`):
 
 ```sh
-sh bin/install_dotfiles.sh
+nix run nix-darwin/master#darwin-rebuild -- switch --flake ~/Projects/Personal/dotfiles#personal-macos
 ```
 
-Optional: install Helix from source (uses `helix/src` and Cargo):
+Afterwards: `sudo darwin-rebuild switch --flake ~/Projects/Personal/dotfiles#personal-macos` applies changes, `nix flake update --flake ~/Projects/Personal/dotfiles` updates inputs, and `dotfiles` cds here.
 
-```sh
-sh bin/install_helix.sh
-```
+### Layout
+
+- `flake.nix` — inputs, the `personal-macos` host, `lib.mkHost` for hosts defined in other flakes, and the packages overlay
+- `packages/` — packages missing from nixpkgs
+- `modules/<name>/` — one program each: its nix-darwin and Home Manager settings next to its config files
+- `assets/` — standalone files (keys, images, sounds)
+- `hosts/<name>/` — `default.nix` (user, imports), `configuration.nix` (modules and host settings), `hardware.nix` (platform, machine-sized values); `*-nixos` are placeholders
+- `bin/` — helper scripts; `latex/` — CV sources
 
 ### Notes
 
-- SSH is configured to use the GPG SSH Agent; the host alias `git.aquilafreitas.com` maps to `github.com`.
+- The time zone follows the location: Location Services must be on.
+- Brave must be closed during a switch for its settings to be applied.
+- SSH reaches GitHub through the `git.aquilafreitas.com` alias, which uses the YubiKey.
 
 ### Contributing
 
-For repository rules, structure details, scripting standards, and submodule instructions, see `CONTRIBUTING.md`.
+For repository rules and structure details, see `CONTRIBUTING.md`.
 
 ### Contact
 

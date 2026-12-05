@@ -30,12 +30,13 @@ For repository structure and contribution rules, see `CONTRIBUTING.md`.
 - Never add unnecessary comments or explanations to any files, unless requested
 - Only act or propose acting after comprehensive understanding of the issue
 - When in doubt, choose the minimal, direct approach defined here and report to the user you acted with doubts
+- Keep migrated aliases and commands behaving as before; flag any change in behaviour prominently
 
 ## Operating Boundaries and Safety
 
 - Work strictly within this repository. Do not read, edit, or run commands outside of it
-  - Exception (read-only): the Steel/Helix runtime may be inspected to verify plugin APIs, since `helix/` depends on it. Covers `$STEEL_HOME` (`~/.local/share/steel`), the `steel` source checkout under `~/.cargo`, and running `steel` to confirm identifiers exist. No writes outside the repository
-- The repository is public. Do not add secrets or sensitive data
+  - Exception: `nix build` and `nix eval` of this flake are allowed; `darwin-rebuild switch` only when the owner asks
+- The repository is public. Do not add secrets or sensitive data; work-related values (emails, accounts, certificates, hosts) belong in `hosts/priv.work-macos`
 - Respect `.gitignore`. For any exceptions and private-file policy, follow `CONTRIBUTING.md`.
 - Some directories include a local `.gitignore`; their rules apply to that directory and its subdirectories
 
@@ -55,7 +56,7 @@ For repository structure and contribution rules, see `CONTRIBUTING.md`.
 ## Toolbox (Capabilities You May Use)
 
 - Terminal commands are authorized, noninteractive, within repo only
-  - Use `find`, `grep`, `rg`, `sed`, `awk`, `git`, and similar standard tools
+  - Use `find`, `grep`, `rg`, `sed`, `awk`, `git`, `nix`, and similar standard tools
   - If a non-authorized action is needed, explain why and propose to update `AGENTS.md`
 - Time:
   - Use `date -u +%Y-%m-%dT%H:%M:%SZ` to get the current UTC timestamp
@@ -78,16 +79,15 @@ For repository structure and contribution rules, see `CONTRIBUTING.md`.
   - **Read documentation first:** Review relevant docs before editing any configuration files
   - **Search existing configs:** Use `grep`/`rg` to find existing definitions and avoid duplicates
   - **Minimal changes:** Only add what's specifically requested, don't over-engineer
+  - **Build before switching:** `nix build .#darwinConfigurations.<host>.system` (`work-macos`, `personal-macos`) must succeed; new files must be `git add`ed first
 
 - **Tool-specific documentation and file locations:**
-  - **Helix:** Read documentation in `helix/src/book/` first
-    - `helix/src/languages.toml` contains main language server definitions
-    - `helix/languages.toml` is for user overrides and additions only
-  - **Harper:** Read documentation in `harper/src/packages/web/src/routes/docs/` first
+  - **nix-darwin / Home Manager:** check option names with `nix eval` against the locked inputs, or in their option manuals, before using them
+  - **Mitos:** user config is `modules/mitos/`; the editor's own defaults and docs are in the `mitos` flake input (`nix flake metadata` shows its store path)
 
 ## Cross-Reference
 
-- Repository structure, submodules, install scripts, and contribution rules: see `CONTRIBUTING.md`.
+- Repository structure, scripts, and contribution rules: see `CONTRIBUTING.md`.
 
 ## Owner
 
