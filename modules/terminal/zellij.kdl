@@ -1,3 +1,9 @@
+default_layout "compact"
+show_startup_tips false
+support_kitty_keyboard_protocol true
+mouse_mode true
+session_serialization false
+
 keybinds {
    
     normal clear-defaults=true {
