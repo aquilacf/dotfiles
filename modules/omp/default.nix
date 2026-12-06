@@ -11,5 +11,7 @@
         source = config.lib.file.mkOutOfStoreSymlink "${config.home.homeDirectory}/Projects/Personal/dotfiles/modules/omp/config.yml";
         force = true; # replaces the file omp created; its content is ./config.yml
       };
+
+      home.file.".omp/agent/agents/designer.md".source = ./agents/designer.md;
     };
 }

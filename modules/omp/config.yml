@@ -21,6 +21,10 @@ advisor:
   enabled: true
 generate_image:
   enabled: false
+memory:
+  backend: local
+autolearn:
+  enabled: true
 modelRoles:
   default: github-copilot/claude-opus-5.5-1m
   smol: github-copilot/gemini-4-hydrogen
@@ -33,3 +37,4 @@ modelRoles:
   task: github-copilot/claude-opus-5.5-1m
   advisor: github-copilot/gpt-6.2-astra-1m
   widget: github-copilot/mai-code-2-flash
+  designer: anthropic/claude-fable-5-2
