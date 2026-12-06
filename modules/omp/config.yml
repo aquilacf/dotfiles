@@ -21,3 +21,15 @@ advisor:
   enabled: true
 generate_image:
   enabled: false
+modelRoles:
+  default: github-copilot/claude-opus-5.5-1m
+  smol: github-copilot/gemini-4-hydrogen
+  slow: anthropic/claude-fable-5-2
+  vision: github-copilot/gemini-4-neon-1m
+  plan: anthropic/claude-fable-5-2
+  commit: github-copilot/mai-code-2-flash
+  tiny: github-copilot/mai-code-2-flash
+  memory: github-copilot/claude-haiku-5.5-1m
+  task: github-copilot/claude-opus-5.5-1m
+  advisor: github-copilot/gpt-6.2-astra-1m
+  widget: github-copilot/mai-code-2-flash
