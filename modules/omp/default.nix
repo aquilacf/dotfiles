@@ -13,5 +13,10 @@
       };
 
       home.file.".omp/agent/agents/designer.md".source = ./agents/designer.md;
+      home.file.".omp/agent/agents/tutor.md".source = ./agents/tutor.md;
+      home.file.".omp/agent/skills/dataviz" = {
+        source = ./skills/dataviz;
+        recursive = true;
+      };
     };
 }

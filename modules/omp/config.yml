@@ -15,6 +15,7 @@ stt:
 secrets:
   enabled: true
 task:
+  maxRecursionDepth: 2 # tutor (depth 1) spawns designer
   isolation:
     enabled: true
 advisor:
@@ -38,3 +39,4 @@ modelRoles:
   advisor: github-copilot/gpt-6.2-astra-1m
   widget: github-copilot/mai-code-2-flash
   designer: anthropic/claude-fable-5-2
+  tutor: github-copilot/claude-opus-5.5-1m
