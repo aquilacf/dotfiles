@@ -49,3 +49,4 @@ git/ignore
 ## Nix
 result
 result-*
+modules/omp/*.lock
