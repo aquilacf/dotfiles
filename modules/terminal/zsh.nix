@@ -1,5 +1,11 @@
-# Zsh: completion, autosuggestions, syntax highlighting, history and the dotfiles aliases
-{ config, ... }:
+# Zsh: completion, autosuggestions, syntax highlighting, Helix keybindings, history and the dotfiles aliases
+{
+  config,
+  lib,
+  pkgs,
+  zsh-helix-mode,
+  ...
+}:
 {
   home-manager.users.${config.system.primaryUser} =
     { config, ... }:
@@ -37,6 +43,14 @@
         };
         syntaxHighlighting.enable = true;
 
+        plugins = [
+          {
+            name = "zsh-helix-mode";
+            src = zsh-helix-mode.packages.${pkgs.stdenv.hostPlatform.system}.default;
+            file = "share/zsh-helix-mode/zsh-helix-mode.plugin.zsh";
+          }
+        ];
+
         history = {
           path = "${home}/.local/state/zsh/history";
           size = 100000;
@@ -57,27 +71,50 @@
           dotfiles = "cd ${dotfiles}";
         };
 
-        initContent = ''
-          bindkey "^[[1;5C" forward-word
-          bindkey "^[[1;5D" backward-word
+        # https://github.com/Multirious/zsh-helix-mode#compatibility
+        initContent = lib.mkMerge [
+          ''
+            ZSH_AUTOSUGGEST_CLEAR_WIDGETS+=(
+              zhm_history_prev
+              zhm_history_next
+              zhm_prompt_accept
+              zhm_accept
+              zhm_accept_or_insert_newline
+            )
+            ZSH_AUTOSUGGEST_ACCEPT_WIDGETS+=(
+              zhm_move_right
+              zhm_clear_selection_move_right
+            )
+            ZSH_AUTOSUGGEST_PARTIAL_ACCEPT_WIDGETS+=(
+              zhm_move_next_word_start
+              zhm_move_next_word_end
+            )
+          ''
+          # After zsh-syntax-highlighting (order 1200)
+          (lib.mkOrder 1300 "zhm-add-update-region-highlight-hook")
+        ];
 
-          autoload -U select-word-style
-          select-word-style normal
-
-          subword-forward() {
-            local WORDCHARS=""
-            zle forward-word
-          }
-          subword-backward() {
-            local WORDCHARS=""
-            zle backward-word
-          }
-          zle -N subword-forward
-          zle -N subword-backward
-
-          bindkey "^[[1;3D" subword-backward
-          bindkey "^[[1;3C" subword-forward
-        '';
+        # initContent = ''
+        #   bindkey "^[[1;5C" forward-word
+        #   bindkey "^[[1;5D" backward-word
+        #
+        #   autoload -U select-word-style
+        #   select-word-style normal
+        #
+        #   subword-forward() {
+        #     local WORDCHARS=""
+        #     zle forward-word
+        #   }
+        #   subword-backward() {
+        #     local WORDCHARS=""
+        #     zle backward-word
+        #   }
+        #   zle -N subword-forward
+        #   zle -N subword-backward
+        #
+        #   bindkey "^[[1;3D" subword-backward
+        #   bindkey "^[[1;3C" subword-forward
+        # '';
       };
     };
 }
