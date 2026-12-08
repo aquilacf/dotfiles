@@ -7,7 +7,7 @@ Personal macOS configuration as a Nix flake (nix-darwin + Home Manager), for App
 - Terminal stack: Alacritty, zellij and Zsh (completion, autosuggestions, syntax highlighting)
 - Mitos editor (config, languages, theme)
 - Git (commits signed with the YubiKey), GnuPG and SSH through the GPG agent
-- Apps: Brave with privacy settings, WhatsApp, Open Design, and Homebrew casks declared in Nix
+- Apps: Brave with privacy settings, Open Design, and Homebrew casks declared in Nix
 - Yggdrasil mesh network, started at boot
 - Developer toolchains: .NET, Rust, TypeScript, OpenTofu, SQL, their language servers, and Docker through Colima
 - macOS defaults: Dock, keyboard, fixed Spaces order, automatic time zone

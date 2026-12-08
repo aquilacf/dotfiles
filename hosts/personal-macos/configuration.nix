@@ -10,7 +10,6 @@
     "terminal"
     "mitos"
     "brave"
-    "whatsapp"
     "appcleaner"
     "postman"
     "open-design"
