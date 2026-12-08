@@ -8,11 +8,11 @@ let
 in
 buildNpmPackage {
   pname = "natively";
-  version = "3.2.1";
+  version = "3.3.1";
   src = callPackage ./src.nix { };
 
   nodejs = nodejs_22;
-  npmDepsHash = "sha256-6jolIFTRXM73K36AUa8nrvhZjBkws5iZ316SR00U8Mo=";
+  npmDepsHash = "sha256-lXSDagKt8AjJ3pLPQC49rCymUO1BeCcu5vOT+C60mIU=";
   npmFlags = [ "--ignore-scripts" ];
   makeCacheWritable = true;
   dontNpmBuild = true;

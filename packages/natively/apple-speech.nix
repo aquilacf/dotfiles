@@ -2,7 +2,7 @@
 { stdenv, callPackage, swift, apple-sdk_26 }:
 stdenv.mkDerivation {
   pname = "natively-apple-speech";
-  version = "3.2.1";
+  version = "3.3.1";
   src = callPackage ./src.nix { };
 
   nativeBuildInputs = [ swift ];
