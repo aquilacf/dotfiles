@@ -12,6 +12,7 @@
     "brave"
     "appcleaner"
     "postman"
+    "anyquery"
     "open-design"
     "yggdrasil"
     "natively"

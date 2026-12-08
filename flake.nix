@@ -69,6 +69,7 @@
         forgelink-cli = final.callPackage ./packages/forgelink-cli { };
         compose-language-service = final.callPackage ./packages/compose-language-service { };
         natively = final.callPackage ./packages/natively { };
+        anyquery = final.callPackage ./packages/anyquery { };
       };
     };
 }
