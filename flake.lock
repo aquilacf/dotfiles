@@ -57,11 +57,11 @@
         "rust-analyzer-src": "rust-analyzer-src"
       },
       "locked": {
-        "lastModified": 1796484281,
-        "narHash": "sha256-LkrxyGSBiEPMoyyZInspgR3rn3ERvQ/lyUzAog47bxw=",
+        "lastModified": 1796669610,
+        "narHash": "sha256-Eo0p//aVuLm6SmkozXTZDp8hl1OvnLWtE2OJMk4HY2A=",
         "owner": "nix-community",
         "repo": "fenix",
-        "rev": "d15e3153dbda6a8522483f696395d68618ff45a9",
+        "rev": "74972e8125794644c80a0dc8dc9713e643f278a4",
         "type": "github"
       },
       "original": {
@@ -95,11 +95,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1796442876,
-        "narHash": "sha256-VjVgiw06w0p7noFCoSdJb61D+RtM8mHN+z3WCBzjlGA=",
+        "lastModified": 1796710576,
+        "narHash": "sha256-CtXp+8J+20o1ujJIWB8DDrRlKYeEKhdS8BHajrOI93E=",
         "owner": "nix-community",
         "repo": "home-manager",
-        "rev": "40c962e04f1b4b9cc9d3c2cbffd353671569e064",
+        "rev": "8eb1f6c4d3ab977a0d154dd4f057cdebefaacc1e",
         "type": "github"
       },
       "original": {
@@ -127,11 +127,11 @@
     "homebrew-cask": {
       "flake": false,
       "locked": {
-        "lastModified": 1796515007,
-        "narHash": "sha256-1IhsESAEOo/4hsVGc4XtNMj43CkKOhuO9ajupZThzh4=",
+        "lastModified": 1796747054,
+        "narHash": "sha256-jvhhojJ7XuapRe9aSE+aVTg1kcwCsu/ERrzr8f6Fz6k=",
         "owner": "homebrew",
         "repo": "homebrew-cask",
-        "rev": "16f7102978c03661f912cf1686491d428222667c",
+        "rev": "0ae53706f5bbb3a8af5970372413b9bedce9b45c",
         "type": "github"
       },
       "original": {
@@ -143,11 +143,11 @@
     "homebrew-core": {
       "flake": false,
       "locked": {
-        "lastModified": 1796515793,
-        "narHash": "sha256-y7/gCN6Tp4FQoYC5h95/5+Zob0kZBKodbDGNI/b+oIk=",
+        "lastModified": 1796746137,
+        "narHash": "sha256-HXUCdjMhleda5EMiWKFr/JMlPRM+Z2Rfj/LTEcQPWUQ=",
         "owner": "homebrew",
         "repo": "homebrew-core",
-        "rev": "c09148bf4e258021e2bc87aeb6a070fee88241f8",
+        "rev": "e78aa1106366b88e75207b892ba45885045fd14b",
         "type": "github"
       },
       "original": {
@@ -179,11 +179,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1796496351,
-        "narHash": "sha256-y4U1ctWcIDrqzS3l7+vVDhI9v43vfFJmuDMcBjJaVxQ=",
+        "lastModified": 1796746261,
+        "narHash": "sha256-ZkbLvAP+jTaTBeTctpMUcR5GMW8KA9BmBrK6hS06CiA=",
         "owner": "mitos-editor",
         "repo": "mitos",
-        "rev": "e6fb2ee7903b72d3b2a07cf4f621a3adf737c6c4",
+        "rev": "074b1f0be49374abeebfa12587ea83beafb697f8",
         "type": "github"
       },
       "original": {
@@ -199,11 +199,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1796352728,
-        "narHash": "sha256-WCJhx2FSyKfD6WUafVV0uQdMSzxHh6deihCY1P5zvRg=",
+        "lastModified": 1796591634,
+        "narHash": "sha256-IZQXVfDEH3uBVS77qbAltNd0Fjx832dkcCbbWFV4M3w=",
         "owner": "LnL7",
         "repo": "nix-darwin",
-        "rev": "577bc862f3874459327c8b4cdf40c276c7e3f496",
+        "rev": "47d60cdb05938286ffaa99a5a8bdb88fff23b983",
         "type": "github"
       },
       "original": {
@@ -291,11 +291,11 @@
     "rust-analyzer-src": {
       "flake": false,
       "locked": {
-        "lastModified": 1796297203,
-        "narHash": "sha256-Ey/L3zgovrxMa62LMsJReikBRVKFs/ZNGDaZBaceQsM=",
+        "lastModified": 1796499972,
+        "narHash": "sha256-fNGYi66o5X8i9zzaIiTPjlUW5mekpgVaQsP/JjhEMxU=",
         "owner": "rust-lang",
         "repo": "rust-analyzer",
-        "rev": "8331f2ce9a3b914946c6ae16befe4d13b4c2cfc4",
+        "rev": "ab4c80c6aaef780c7f046b53bf5ecb54be4715ea",
         "type": "github"
       },
       "original": {
@@ -318,11 +318,11 @@
         "treefmt-nix": "treefmt-nix"
       },
       "locked": {
-        "lastModified": 1796514699,
-        "narHash": "sha256-tZQr+S/bC5uwW2V6gx7OAkjysZuyMST2JzhcW6+05NI=",
+        "lastModified": 1796748891,
+        "narHash": "sha256-11HDf+8AxKQ5xkJH7yKdoit38Ii/IdLXcOvLZsWVRbA=",
         "owner": "rustledger",
         "repo": "rustledger",
-        "rev": "e94ad993158e348f992c8254536c88efd129170b",
+        "rev": "eebcb680b52c3f1cdc740dc2587f4cab982498de",
         "type": "github"
       },
       "original": {
