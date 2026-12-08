@@ -24,11 +24,6 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
-    zsh-helix-mode = {
-      url = "github:multirious/zsh-helix-mode/main";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
-
     nix-homebrew.url = "github:zhaofengli/nix-homebrew";
     homebrew-core = {
       url = "github:homebrew/homebrew-core";
@@ -56,7 +51,7 @@
         nix-darwin.lib.darwinSystem {
           specialArgs = {
             inherit inputs self host;
-            inherit (inputs) mitos rustledger zsh-helix-mode;
+            inherit (inputs) mitos rustledger;
           };
           modules = [ path ];
         };
