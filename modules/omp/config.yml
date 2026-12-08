@@ -40,3 +40,5 @@ modelRoles:
   widget: github-copilot/mai-code-2-flash
   designer: anthropic/claude-fable-5-2
   tutor: github-copilot/claude-opus-5.5-1m
+dev:
+  autoqaConsent: granted
