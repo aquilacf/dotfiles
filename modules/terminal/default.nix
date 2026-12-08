@@ -8,6 +8,7 @@
   ];
 
   environment.systemPackages = [ pkgs.alacritty ];
+  environment.variables.EDITOR = "ms";
 
   home-manager.users.${config.system.primaryUser} = {
     home.file.".terminfo".source = "${pkgs.alacritty.terminfo}/share/terminfo";
@@ -74,7 +75,6 @@
         };
 
         env = {
-          EDITOR = "ms";
           CLICOLOR = "1";
         };
 
