@@ -2,11 +2,11 @@
 
 rustPlatform.buildRustPackage rec {
   pname = "forgelink-cli";
-  version = "0.3.12";
+  version = "0.3.13";
 
   src = fetchCrate {
     inherit pname version;
-    hash = "sha256-zajLt4NBfdzMJAFHCHVcbwm6z5hvjsFbIeyrMrgoDp0=";
+    hash = "sha256-IwB8H+0NuyJrA82lI4tbaaJOre08Q0aXEPEN/jz9Z+M=";
   };
 
   # Crates are fetched individually (fetchurl) from the vendored lockfile
