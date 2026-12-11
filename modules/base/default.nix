@@ -51,6 +51,7 @@ in
     enable = true;
     onActivation = {
       autoUpdate = false; # speeds up rebuilds
+      upgrade = true;
       cleanup = "zap"; # uninstalls anything not listed
     };
     caskArgs.appdir = "/Users/${user}/Applications";
