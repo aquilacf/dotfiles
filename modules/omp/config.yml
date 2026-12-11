@@ -13,7 +13,7 @@ speechgen:
 stt:
   enabled: false
 secrets:
-  enabled: true
+  enabled: "off"
 task:
   maxRecursionDepth: 2 # tutor (depth 1) spawns designer
   isolation:
