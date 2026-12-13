@@ -9,8 +9,8 @@ in
   options.dotnet.sdks = lib.mkOption {
     type = lib.types.listOf lib.types.str;
     default = [
-      "8_0"
       "10_0"
+      "11_0"
     ];
     example = [ "10_0" ];
     description = "SDKs to combine, as nixpkgs `dotnetCorePackages.sdk_<version>` suffixes";
