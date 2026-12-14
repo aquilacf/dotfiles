@@ -56,6 +56,9 @@ enable = true
 [editor.gutters]
 layout = ["spacer", "line-numbers", "spacer", "diff"]
 
+[editor.files]
+recover-unsaved = false
+
 [editor.files.auto-save]
 focus-lost = true
 
