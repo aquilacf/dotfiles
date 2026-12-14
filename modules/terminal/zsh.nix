@@ -60,6 +60,10 @@
           dotfiles = "cd ${dotfiles}";
         };
 
+        envExtra = ''
+          ulimit -n 10240
+        '';
+
         initContent = ''
           bindkey -e
 
