@@ -36,7 +36,7 @@ modelRoles:
   tiny: github-copilot/claude-haiku-5.5-1m
   memory: github-copilot/claude-haiku-5.5-1m
   task: github-copilot/claude-opus-5.5-1m
-  advisor: github-copilot/gpt-6.2-astra-1m
+  advisor: github-copilot/gpt-6.3-astra-1m
   widget: github-copilot/claude-haiku-5.5-1m
   designer: anthropic/claude-fable-5-2
   tutor: github-copilot/claude-opus-5.5-1m
