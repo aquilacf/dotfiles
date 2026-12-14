@@ -1,6 +1,7 @@
 # Zsh: completion, autosuggestions, syntax highlighting, keybindings, history and the dotfiles aliases
 {
   config,
+  pkgs,
   ...
 }:
 {
@@ -9,6 +10,10 @@
     let
       home = config.home.homeDirectory;
       dotfiles = "${home}/Projects/Personal/dotfiles";
+      brewBlock = pkgs.writeShellScriptBin "brew" ''
+        echo "brew is disabled: use nix run nixpkgs#<pkg> (or nix shell) instead" >&2
+        exit 1
+      '';
     in
     {
       programs.zsh = {
@@ -65,6 +70,9 @@
         '';
 
         initContent = ''
+          typeset -U path
+          path=(${brewBlock}/bin $path)
+
           bindkey -e
 
           autoload -U up-line-or-beginning-search down-line-or-beginning-search edit-command-line
