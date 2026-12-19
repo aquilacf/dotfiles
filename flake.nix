@@ -24,6 +24,11 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
+    aspire = {
+      url = "github:microsoft/aspire";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+
     nix-homebrew.url = "github:zhaofengli/nix-homebrew";
     homebrew-core = {
       url = "github:homebrew/homebrew-core";
@@ -51,7 +56,7 @@
         nix-darwin.lib.darwinSystem {
           specialArgs = {
             inherit inputs self host;
-            inherit (inputs) mitos rustledger;
+            inherit (inputs) mitos rustledger aspire;
           };
           modules = [ path ];
         };
@@ -70,6 +75,7 @@
         compose-language-service = final.callPackage ./packages/compose-language-service { };
         natively = final.callPackage ./packages/natively { };
         anyquery = final.callPackage ./packages/anyquery { };
+        devtunnel = final.callPackage ./packages/devtunnel { };
       };
     };
 }
