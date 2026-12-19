@@ -13,14 +13,15 @@
 # Environment Variables:
 #   GITHUB_TOKEN    - GitHub Personal Access Token (required)
 #   GITHUB_API_URL  - GitHub GraphQL API URL (default: https://api.github.com/graphql)
-#   ENTERPRISE_SLUG - GitHub Enterprise slug (required for enterprise queries)
 #
 
 set -e  # Exit on any error
 
 # Configuration
 GITHUB_API_URL="${GITHUB_API_URL:-https://api.github.com/graphql}"
-DRY_RUN="${DRY_RUN:-false}"
+DRY_RUN="false"
+CLONE_DEPTH=""
+ENTERPRISE_SLUG=""
 
 # Colors for output
 RED='\033[0;31m'
@@ -54,24 +55,19 @@ Usage: $0 [OPTIONS]
 GitHub Enterprise Repository Backup Script (GraphQL API)
 
 OPTIONS:
-    -h, --help          Show this help message
-    -d, --dry-run       Show what would be done without executing
-    -e, --enterprise    Enterprise slug (required for GraphQL queries)
-    -u, --url URL       GitHub GraphQL API URL (default: https://api.github.com/graphql)
+    --help              Show this help message
+    --dry-run           Show what would be done without executing
+    --enterprise SLUG   Enterprise slug (required for GraphQL queries)
+    --url URL           GitHub GraphQL API URL (default: https://api.github.com/graphql)
+    --depth N           Shallow clone new repositories and submodules with N commits (default: full history)
 
 Environment Variables:
     GITHUB_TOKEN        GitHub Personal Access Token (required)
     GITHUB_API_URL      GitHub GraphQL API URL
-    ENTERPRISE_SLUG     GitHub Enterprise slug (required)
-    DRY_RUN             Set to 'true' for dry run mode
 
 Examples:
-    # Basic usage with environment variables
+    # Basic usage
     export GITHUB_TOKEN="ghp_xxxxxxxxxxxx"
-    export ENTERPRISE_SLUG="my-enterprise"
-    $0
-
-    # With command line options
     $0 --enterprise "my-enterprise"
 
     # Dry run to see what would happen
@@ -472,7 +468,13 @@ process_repository() {
         
         safe_mkdir "$(dirname "$repo_dir")" || return 1
         
-        if ! git clone --recurse-submodules "$clone_url" "$repo_dir"; then
+        if [ -n "$CLONE_DEPTH" ]; then
+            if ! git clone --depth "$CLONE_DEPTH" "$clone_url" "$repo_dir" ||
+               ! git -C "$repo_dir" submodule update --init --recursive --depth "$CLONE_DEPTH"; then
+                log_warning "Failed to clone repository: $org/$repo_name"
+                return 1
+            fi
+        elif ! git clone --recurse-submodules "$clone_url" "$repo_dir"; then
             log_warning "Failed to clone repository: $org/$repo_name"
             return 1
         fi
@@ -572,19 +574,29 @@ main() {
 # Parse command line arguments
 while [ $# -gt 0 ]; do
     case $1 in
-        -h|--help)
+        --help)
             usage
             exit 0
             ;;
-        -d|--dry-run)
+        --dry-run)
             DRY_RUN="true"
             ;;
-        -e|--enterprise)
+        --enterprise)
             ENTERPRISE_SLUG="$2"
             shift
             ;;
-        -u|--url)
+        --url)
             GITHUB_API_URL="$2"
+            shift
+            ;;
+        --depth)
+            case "${2-}" in
+                ''|*[!0-9]*|0*)
+                    log_error "--depth must be a positive integer: ${2-}"
+                    exit 1
+                    ;;
+            esac
+            CLONE_DEPTH="$2"
             shift
             ;;
         *)
@@ -603,7 +615,7 @@ if [ -z "$GITHUB_TOKEN" ]; then
 fi
 
 if [ -z "$ENTERPRISE_SLUG" ]; then
-    log_error "Enterprise slug is required. Set ENTERPRISE_SLUG environment variable or use --enterprise option."
+    log_error "Enterprise slug is required. Use --enterprise option."
     exit 1
 fi
 
