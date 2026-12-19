@@ -1,0 +1,86 @@
+[[snippet]]
+name = "Create endpoint"
+prefix = "create-endpoint"
+scope = "c-sharp"
+description = "Minimal API create endpoint with request, payload, handler and response"
+body = '''
+using System.ComponentModel.DataAnnotations;
+using System.Threading;
+using System.Threading.Tasks;
+using Microsoft.AspNetCore.Http;
+using Microsoft.AspNetCore.Http.HttpResults;
+using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Routing;
+
+namespace ${2:Namespace};
+
+public sealed record ${1:Resource}CreateRequest
+{
+    [FromRoute(Name = nameof(${1}Id)), Required]
+    public string ${1}Id { get; init; } = null!;
+
+    [FromHeader(Name = "${3:Header1}"), Required]
+    public string ${4:Header1} { get; init; } = null!;
+
+    [FromHeader(Name = "${5:Header2}")]
+    public string? ${6:Header2} { get; init; }
+
+    [FromBody, Required]
+    public ${1}CreateRequestPayload Payload { get; init; } = null!;
+}
+
+public sealed record ${1}CreateRequestPayload
+{
+    /// <summary>${7:Property1 description.}</summary>
+    [Required]
+    public string ${8:Property1} { get; init; } = null!;
+
+    /// <summary>${9:Property2 description.}</summary>
+    public string? ${10:Property2} { get; init; }
+}
+
+internal static class ${1}CreateEndpoint
+{
+    internal static async Task<Results<AcceptedAtRoute<${1}CreateResponse>, ProblemHttpResult>> HandleAsync(
+        [AsParameters] ${1}CreateRequest request,
+        ${1}CreateHandler handler,
+        CancellationToken cancellationToken
+    )
+    {
+        var command = new ${1}CreateCommand
+        {
+            ${1}Id = request.${1}Id,
+            $4 = request.$4,
+            $6 = request.$6,
+            $8 = request.Payload.$8,
+            $10 = request.Payload.$10,
+        };
+
+        var result = await handler.HandleAsync(command, cancellationToken);
+
+        if (result.IsFailure)
+            return TypedResults.Problem(
+                statusCode: result.Failure.ToHttpStatus(),
+                extensions: result.Failure.ToProblemExtension()
+            );
+
+        var response = new ${1}CreateResponse
+        {
+            $8 = result.Success.$8,
+        };
+
+        return TypedResults.AcceptedAtRoute(
+            response,
+            nameof(${1}GetRequest),
+            new RouteValueDictionary { [nameof(${1}GetRequest.${1}Id)] = request.${1}Id }
+        );
+    }
+}
+
+public record ${1}CreateResponse
+{
+    /// <summary>$7</summary>
+    public required string $8 { get; init; }
+}
+$0
+'''

@@ -17,6 +17,7 @@
       "mitos/languages.toml".source = ./languages.toml;
       "mitos/themes/custom.toml".source = ./themes/custom.toml;
       "mitos/snippets/markdown.toml".source = ./snippets/markdown.toml;
+      "mitos/snippets/c-sharp.toml".source = ./snippets/c-sharp.toml;
     };
   };
 }
