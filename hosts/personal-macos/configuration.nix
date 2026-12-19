@@ -27,6 +27,7 @@
     "typescript"
     "terraform"
     "sql"
+    "tabularis"
   ];
 
   # NixOS VM (QEMU backend, so the YubiKey can be passed through over USB)
