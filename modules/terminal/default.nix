@@ -17,6 +17,11 @@
       pkgs.shellcheck
     ];
 
+    programs.tealdeer = {
+      enable = true;
+      settings.updates.auto_update = true;
+    };
+
     programs.alacritty = {
       enable = true;
       package = null; # installed system-wide above
